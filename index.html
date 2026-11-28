@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odyssey of the Buddylords</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Alegreya:ital,wght@0,500;1,500&family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f3e6c8;
+    --parchment-dark: #e6d3a8;
+    --ink: #2b1d12;
+    --terracotta: #b5532c;
+    --aegean: #1f5f7a;
+    --bronze: #a87a2f;
+    --caption-bg: #fbf1d3;
+    --gutter: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(168,122,47,.18), transparent 60%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Alegreya", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter) 80px; }
+
+  /* Greek key border */
+  .meander {
+    height: 22px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 20 H40 V2 H8 V14 H30 V8 H16' fill='none' stroke='%23f3e6c8' stroke-width='3'/%3E%3C/svg%3E") repeat-x center / auto 100%,
+      var(--terracotta);
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  /* Title */
+  header.title { text-align: center; padding: 36px 0 8px; }
+  header.title h1 {
+    font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(34px, 7vw, 72px);
+    line-height: 1.05;
+    margin: 0;
+    color: var(--terracotta);
+    text-shadow: 3px 3px 0 var(--ink);
+    letter-spacing: .02em;
+  }
+  header.title .sub {
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(15px, 2.4vw, 22px);
+    color: var(--aegean);
+    margin-top: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  /* Chapters */
+  h2.chapter {
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    text-align: center;
+    font-size: clamp(22px, 4vw, 36px);
+    margin: 72px 0 28px;
+    color: var(--ink);
+  }
+  h2.chapter .num {
+    display: block;
+    font-size: .55em;
+    color: var(--terracotta);
+    letter-spacing: .25em;
+  }
+  h2.chapter::after {
+    content: "";
+    display: block;
+    width: min(320px, 60%);
+    height: 10px;
+    margin: 14px auto 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9 H18 V1 H4 V6 H13 V4' fill='none' stroke='%23a87a2f' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center / auto 100%;
+  }
+
+  /* Panels */
+  .panel { margin: 0 0 48px; }
+  .caption {
+    background: var(--caption-bg);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 10px 16px;
+    margin: 0 0 14px;
+    max-width: 760px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .panel:nth-of-type(even) .caption { margin-left: auto; }
+  figure.art {
+    position: relative;
+    margin: 0;
+    border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    background: #222;
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  figure.art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  figure.art svg.tails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .balloon {
+    position: absolute;
+    background: #fff;
+    color: #111;
+    border: .28cqw solid #111;
+    border-radius: 50%;
+    padding: 1.6cqw 2.6cqw;
+    font-family: "Comic Neue", "Comic Sans MS", sans-serif;
+    font-weight: 700;
+    font-size: clamp(11px, 2.1cqw, 24px);
+    line-height: 1.15;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+  .balloon .who { display: block; font-size: .7em; font-style: italic; font-weight: 700; opacity: .7; }
+  .sfx {
+    position: absolute;
+    font-family: "Bangers", Impact, sans-serif;
+    font-size: clamp(28px, 9cqw, 110px);
+    color: #ffd23f;
+    -webkit-text-stroke: .35cqw #111;
+    paint-order: stroke fill;
+    text-shadow: .6cqw .6cqw 0 #111;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    letter-spacing: .04em;
+    pointer-events: none;
+  }
+  .panel.no-art figure.art { display: none; }
+
+  /* Multi-panel sequences (2x2 grid of mini-panels, each with its own corner caption) */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 48px; }
+  .grid .panel { margin: 0; position: relative; }
+  .grid figure.art { border-width: 3px; box-shadow: 5px 5px 0 var(--ink); }
+  .grid .caption {
+    position: absolute; top: 0; left: 0; z-index: 2;
+    max-width: 78%; margin: 0; padding: 5px 9px;
+    border-width: 2px; box-shadow: 2px 2px 0 var(--ink);
+    font-size: clamp(12px, 1.5vw, 16px); line-height: 1.3;
+  }
+  .grid .panel.no-art .caption { position: static; max-width: none; }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid .caption { position: static; max-width: none; margin-bottom: 8px; font-size: 16px; }
+  }
+  .panel.no-art .caption { margin-left: auto; margin-right: auto; }
+
+  /* Bridge captions */
+  .bridge {
+    max-width: 680px;
+    margin: 8px auto 52px;
+    text-align: center;
+    font-style: italic;
+    color: #4a3522;
+    padding: 0 8px;
+  }
+  .bridge::before, .bridge::after {
+    content: "◆ ◆ ◆";
+    display: block;
+    color: var(--bronze);
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: .6em;
+    margin: 6px 0;
+  }
+
+  footer { text-align: center; margin-top: 64px; }
+  footer .end {
+    font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(24px, 4vw, 40px);
+    color: var(--terracotta);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .caption { box-shadow: 3px 3px 0 var(--ink); }
+    figure.art { border-width: 3px; box-shadow: 4px 4px 0 var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="meander"></div>
+<main>
+  <header class="title">
+    <h1>Odyssey of the Buddylords</h1>
+    <div class="sub">Heroes of the Heartlands · het verhaal tot nu toe</div>
+  </header>
+  <div id="story"></div>
+  <footer>
+    <div class="end">Wordt vervolgd…</div>
+  </footer>
+</main>
+<div class="meander"></div>
+
+<script>
+/*
+  Story data. Each item is one of:
+    { ch: "I", title: "..." }                 chapter heading
+    { p: "07", cap: "...", balloons: [...] }  panel (image from final/panel-NN.jpg)
+    { bridge: "..." }                         bridge caption between panels
+  Balloon: { who, text, x, y, w, tx, ty }
+    x, y = balloon top-centre, in % of the panel; w = width in %
+    tx, ty = where the tail points (the speaker's mouth), in %
+  SFX: { sfx: "KRAK!", x, y }  (centre, in %)
+  A panel whose image is missing shows only its caption, like a bridge.
+*/
+const STORY = [
+  { p: "00", cap: "Vorige keer, in Thylea…" },
+
+  { ch: "I", title: "Het begin" },
+  { p: "01", cap: "Een mysterieuze dichteres, Sierah, riep de helden samen om een goddelijk beest te verslaan. De helden hadden andere prioriteiten.",
+    balloons: [{ who: "Fenthis", text: "Nog één rondje!", x: 40, y: 4, w: 22, tx: 61, ty: 29 }] },
+  { p: "02", cap: "Stervend sprak het zwijn: “Geen enkele profetie zal jullie redden.” Amora had intussen de biggen afgehandeld. Eentje mocht blijven.",
+    balloons: [{ sfx: "KRAK!", x: 64, y: 13 }] },
+  { p: "03", cap: "Op weg naar het Orakel. Tentjes opzetten bleek niemand te kunnen. Op twee na." },
+
+  { ch: "II", title: "De Tempel van het Orakel" },
+  { bridge: "In de tempel van het Orakel wachtten hoplieten van Sydon, stoomgeesten en een deur met het gezicht van Sydon. Amora stak hem een trident in het oog." },
+  { p: "07", cap: "Fenthis stierf. Door een tapijt. Toen bleek Sierah Kyrah te zijn, godin van de muziek, en Fenthis’ moeder. Ze offerde een stukje van haar goddelijkheid om haar zoon te redden.",
+    balloons: [{ who: "Fenthis, verward", text: "Wat heb ik gemist?", x: 17, y: 6, w: 22, tx: 41, ty: 52 }] },
+  { bridge: "Een zeeheks hield het Orakel gevangen. Eén kopstoot van Ben later niet meer." },
+  { p: "09", cap: "Het Orakel sprak: drie Grote Taken. De smidse. De wapens. De hoorn." },
+
+  { ch: "III", title: "Estoria" },
+  { bridge: "In Estoria bleek Volkan, de smid der goden, Bens opa te zijn. En de hoorn van de derde Taak was gestolen." },
+  { p: "11", cap: "Koning Pythor (god, vader van Ben, slechte koning) moest zijn dochter Anora offeren aan Sydon." },
+  { bridge: "Aan de Steen van Estor zagen de helden hoe basilisken een versteende koe verorberden. Gaius, commandant van de Orde van Sydon, keek tevreden toe." },
+
+  { ch: "IV", title: "De Basilisken" },
+  { p: "13", cap: "Plan A: een boot van ijs." },
+  { p: "14", cap: "Thalia beet. Serena mikte. De laatste basilisk viel om van verdriet, na één zin van Fenthis: “Je moeder was een kip!” Emotional damage." },
+
+  { ch: "V", title: "Het Offer" },
+  { p: "15", cap: "Bens plan: wij in plaats van Anora. De basilisken waren toch al dood. (Fenthis had in Estoria intussen een koopje gedaan: een gloeiende halsketting, met een gratis vloek erbij.)" },
+  { p: "17", cap: "Gaius bleek een draak te hebben. Dat was nieuw." },
+  { bridge: "Er volgde een feestmaal. Pythor gaf Ben zijn hamer, en Thericles vroeg de helden zijn dochter terug te brengen. Daarna: de Mithrilmijnen, op zoek naar de smidse. Thalos en Amora sloegen Ben knock-out, om hem beter te kunnen genezen." },
+
+  { ch: "VI", title: "De Mithrilmijnen" },
+  { p: "21", cap: "De lift naar beneden had een verrassing: olie. En daarna vuur. Thalia en Ben gingen neer, Thalos haalde hen terug. Gratis was dat niet.",
+    balloons: [{ who: "Thalos", text: "Eén goudstuk. Elk.", x: 66, y: 4, w: 20, tx: 87, ty: 34 }] },
+  { p: "23", cap: "Ben kwam terug.",
+    balloons: [{ who: "Pythor", text: "Doe wat ik niet kon, en red je moeder!", x: 40, y: 4, w: 28, tx: 66, ty: 33 }] },
+  { p: "24", cap: "De Forgekeeper, een salamander, zat al eeuwen vast in de smidse, gebonden door een contract. Fenthis vond het, en gooide het kapot. Uit dank bleef ze nog een jaar om voor de helden te smeden, en de smidse brandde weer. Taak 1 van 3: volbracht." },
+
+  { ch: "VII", title: "Onderweg" },
+  { bridge: "Onderweg breakdancete Ben een centaur onderuit. Kyrah vond hen nog altijd niet heldhaftig genoeg." },
+  { p: "26", cap: "Tip: let op wat je zegt over de Heer der Stormen." },
+
+  { ch: "VIII", title: "Telamok" },
+  { bridge: "In Telamok, de vallei van de doden, betaalde Amora de poortwachter Daemon een munt. Hij vertelde haar wat ze was: een amazone. Fenthis proefde van een graf. Het was een black pudding. Hij mist nu een stukje tong." },
+  { p: "29", cap: "Op het graf van Okkos Arkelander stond een naam die Ben kende. Hexia. De draak die Bens moeder meenam." },
+
+  { ch: "IX", title: "Het Graf van Xander" },
+  { bridge: "In het graf van Xander: een standbeeld dat (volgens Fenthis) bewoog, een labyrint vol minotaurusskeletten, een nepgraf met een mimic en (alweer) een tapijt, en muren die op elkaar afkwamen." },
+  { p: "34", cap: "Graxis sloeg eerst. Hard. Fenthis en Ben gingen neer, en daarna om beurten iedereen. Fenthis speelde dood en fluisterde aanmoedigingen. Toen stond Xander op uit zijn graf en nam zijn bijl terug. Ben stond nog één keer recht, en alles raakte. Taak 2 van 3: de wapens van Xander. Bijl, schild en harnas. Een beetje gedeukt." },
+
+  { ch: "X", title: "De Mossy Temple" },
+  { bridge: "Fenthis liet zijn vervloekte ketting achter in het graf. Hopelijk het juiste. Op weg naar de Mossy Temple wilde de drakenridder Targon hen naar Mytros brengen. Ze wimpelden hem af met pure verwarring. Bij de tempel redden ze Corina van de goatlings. Haar vrienden zaten nog binnen, bij de dryade Demetria." },
+  { p: "38", cap: "Thalia plukte paddenstoelen. Ben at ze op. Ben bleef de rest van de dag zo high als een kikker.",
+    balloons: [{ who: "Ben", text: "Ik zie… geluiden.", x: 46, y: 4, w: 20, tx: 66, ty: 33 }] },
+  { bridge: "In de keuken kookten goatlings soep. Vraag niet waarvan. Vermomd brachten de helden die naar de eetzaal, maar Demetria zag het meteen." },
+  { p: "40", cap: "Demetria serveerde soep. Fenthis sloeg één meisje nog net op tijd knock-out. Een ander overleefde de soep niet. De rest werd iets anders." },
+  { grid: [
+    { p: "41a", cap: "Fenthis sloeg op de vlucht, recht op Serena af. Haar illusie haalde ook Thalia uit de zaal." },
+    { p: "41b", cap: "Samen sloegen ze terug. Thalia brandde een maenad weg, Serena schoot de andere neer." },
+    { p: "41c", cap: "De gygan was een ander paar mouwen. Kyrah zong hen moed in. Fenthis bleef op 1 HP overeind, tot lichte goedkeuring van Thalos." },
+    { p: "41d", cap: "Toen haalde Amora de gygan neer met een witch bolt. En Ben? Ben haalde water voor Kyrah." },
+  ] },
+  { p: "42", cap: "Estor hakte ooit de boom van haar zus om, voor zijn galei. Demetria gaf de helden raad, in ruil voor één ding: haar dood. Fenthis’ zwaard steekt er nog altijd in." },
+  { p: "43", cap: "Taak 3 van 3: de hoorn. Ben zette per ongeluk zijn krachten in gang en viel als een blok in slaap. Fenthis was de volgende: Thalos hield hem in een houdgreep, al stribbelde Fenthis niet echt tegen. Daarna Thalos zelf, en de rest dronk vrijwillig mee. Ze droomden allemaal hetzelfde: een galei, voortgeroeid door dode zielen. Per ongeluk, maar het telt." },
+
+  { ch: "XI", title: "Waar we stopten" },
+  { p: "44", cap: "Op weg terug naar Estoria, met Corina en haar vrienden. Na een dag verdwalen in het woud vonden ze eindelijk een plek om te slapen…" },
+  { p: "46", cap: "Gaius kwam niet eens naar beneden. Hij liet het vuile werk over aan drie centauren. Een druïde zette het kamp in vuur, Amora ging neer. Tot zombie-Ben de druïde een dreun gaf en het vuur doofde. Eén centaur sneuvelde, de andere twee sloegen op de vlucht. Gaius is nog daarbuiten." },
+];
+
+const story = document.getElementById("story");
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+for (const item of STORY) {
+  if (item.ch) {
+    const h = el("h2", "chapter");
+    h.append(el("span", "num", "Hoofdstuk " + item.ch), document.createTextNode(item.title));
+    story.append(h);
+  } else if (item.bridge) {
+    story.append(el("p", "bridge", item.bridge));
+  } else if (item.grid) {
+    const g = el("div", "grid");
+    item.grid.forEach(sub => g.append(makePanel(sub)));
+    story.append(g);
+  } else if (item.p) {
+    story.append(makePanel(item));
+  }
+}
+
+function makePanel(item) {
+  {
+    const sec = el("section", "panel");
+    sec.id = "panel-" + item.p;
+    if (item.cap) sec.append(el("div", "caption", item.cap));
+    const fig = el("figure", "art");
+    const img = new Image();
+    img.src = "final/panel-" + item.p + ".jpg";
+    img.alt = item.cap || "";
+    img.loading = item.p === "00" ? "eager" : "lazy";
+    img.onerror = () => sec.classList.add("no-art");
+    fig.append(img);
+    if (item.balloons) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "tails");
+      fig.append(svg);
+      for (const b of item.balloons) {
+        if (b.sfx) {
+          const s = el("div", "sfx", b.sfx);
+          s.style.left = b.x + "%"; s.style.top = b.y + "%";
+          fig.append(s);
+          continue;
+        }
+        const d = el("div", "balloon");
+        if (b.who) d.append(el("span", "who", b.who));
+        d.append(document.createTextNode(b.text));
+        d.style.left = b.x + "%"; d.style.top = b.y + "%"; d.style.width = b.w + "%";
+        d._tail = b;
+        fig.append(d);
+      }
+      fig._svg = svg;
+    }
+    sec.append(fig);
+    return sec;
+  }
+}
+
+/* Draw the balloon tails: a wedge from the balloon's centre to the speaker. */
+function drawTails() {
+  document.querySelectorAll("figure.art").forEach(fig => {
+    const svg = fig._svg; if (!svg) return;
+    const W = fig.clientWidth, H = fig.clientHeight;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    const fr = fig.getBoundingClientRect();
+    fig.querySelectorAll(".balloon").forEach(d => {
+      const b = d._tail, r = d.getBoundingClientRect();
+      const cx = r.left - fr.left + r.width / 2, cy = r.top - fr.top + r.height / 2;
+      const tx = b.tx / 100 * W, ty = b.ty / 100 * H;
+      const ang = Math.atan2(ty - cy, tx - cx) + Math.PI / 2;
+      const half = Math.max(6, r.height * 0.22);
+      const ox = Math.cos(ang) * half, oy = Math.sin(ang) * half;
+      const stroke = Math.max(1.5, W * 0.0028);
+      const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      poly.setAttribute("points", `${cx - ox},${cy - oy} ${tx},${ty} ${cx + ox},${cy + oy}`);
+      poly.setAttribute("fill", "#fff");
+      poly.setAttribute("stroke", "#111");
+      poly.setAttribute("stroke-width", stroke);
+      poly.setAttribute("stroke-linejoin", "round");
+      svg.append(poly);
+    });
+  });
+}
+window.addEventListener("load", drawTails);
+window.addEventListener("resize", drawTails);
+if (document.fonts) document.fonts.ready.then(drawTails);
+</script>
+</body>
+</html>
