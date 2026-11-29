@@ -144,6 +144,8 @@
     pointer-events: none;
   }
   .panel.no-art figure.art { display: none; }
+  .caption .quote { display: block; margin-top: 6px; font-style: normal; font-weight: 700; }
+  .caption .quote .who { font-weight: 400; font-style: italic; }
 
   /* Multi-panel sequences (2x2 grid of mini-panels, each with its own corner caption) */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 48px; }
@@ -202,7 +204,7 @@
 <main>
   <header class="title">
     <h1>Odyssey of the Buddylords</h1>
-    <div class="sub">Heroes of the Heartlands · het verhaal tot nu toe</div>
+    <div class="sub">Heroes of the Heartlands</div>
   </header>
   <div id="story"></div>
   <footer>
@@ -223,74 +225,79 @@
   SFX: { sfx: "KRAK!", x, y }  (centre, in %)
   A panel whose image is missing shows only its caption, like a bridge.
 */
-const STORY = [
-  { p: "00", cap: "Vorige keer, in Thylea…" },
+/* true = speech balloons on the art; false = the balloon lines go into the caption as quotes. SFX always stay on the art. */
+const SHOW_BALLOONS = false;
 
-  { ch: "I", title: "Het begin" },
+const STORY = [
+  { p: "00" },
+
+  { ch: "I", title: "De herberg" },
   { p: "01", cap: "Een mysterieuze dichteres, Sierah, riep de helden samen om een goddelijk beest te verslaan. De helden hadden andere prioriteiten.",
     balloons: [{ who: "Fenthis", text: "Nog één rondje!", x: 40, y: 4, w: 22, tx: 61, ty: 29 }] },
   { p: "02", cap: "Stervend sprak het zwijn: “Geen enkele profetie zal jullie redden.” Amora had intussen de biggen afgehandeld. Eentje mocht blijven.",
     balloons: [{ sfx: "KRAK!", x: 64, y: 13 }] },
-  { p: "03", cap: "Op weg naar het Orakel. Tentjes opzetten bleek niemand te kunnen. Op twee na." },
+  { p: "03", cap: "Op weg naar het Orakel. Tentjes opzetten ging moeilijk voor sommigen." },
 
   { ch: "II", title: "De Tempel van het Orakel" },
   { bridge: "In de tempel van het Orakel wachtten hoplieten van Sydon, stoomgeesten en een deur met het gezicht van Sydon. Amora stak hem een trident in het oog." },
-  { p: "07", cap: "Fenthis stierf. Door een tapijt. Toen bleek Sierah Kyrah te zijn, godin van de muziek, en Fenthis’ moeder. Ze offerde een stukje van haar goddelijkheid om haar zoon te redden.",
-    balloons: [{ who: "Fenthis, verward", text: "Wat heb ik gemist?", x: 17, y: 6, w: 22, tx: 41, ty: 52 }] },
-  { bridge: "Een zeeheks hield het Orakel gevangen. Eén kopstoot van Ben later niet meer." },
-  { p: "09", cap: "Het Orakel sprak: drie Grote Taken. De smidse. De wapens. De hoorn." },
+  { p: "07", cap: "Fenthis stierf. Door een levend tapijt, en een beetje door zijn medehelden. Toen bleek Sierah Kyrah te zijn, godin van de muziek, en Fenthis’ moeder. Ze offerde een stukje van haar goddelijkheid om haar zoon te redden.",
+    balloons: [{ who: "Fenthis, verward", text: "Mama?", x: 17, y: 6, w: 22, tx: 41, ty: 52 }] },
+  { bridge: "Een zeeheks hield het Orakel gevangen. Een welgemikte kopstoot van Ben later niet meer." },
+  { p: "09", cap: "Het Orakel sprak: drie Grote Taken. De smidse opnieuw starten. De wapens van de Dragonlords verzamelen. Drinken van de hoorn van Balmytria. Onze helden zwoeren een plechtige eed." },
 
   { ch: "III", title: "Estoria" },
-  { bridge: "In Estoria bleek Volkan, de smid der goden, Bens opa te zijn. En de hoorn van de derde Taak was gestolen." },
-  { p: "11", cap: "Koning Pythor (god, vader van Ben, slechte koning) moest zijn dochter Anora offeren aan Sydon." },
+  { bridge: "In Estoria bleek Volkan, de smid der goden, Bens opa te zijn. De hoorn van Balmytria bleek gestolen." },
+  { p: "11", cap: "Koning Pythor moest zijn dochter Anora offeren aan Sydon, en ging daar niet goed mee om, al was hij een god. Hij vroeg Ben, zijn zoon, om haar te redden." },
   { bridge: "Aan de Steen van Estor zagen de helden hoe basilisken een versteende koe verorberden. Gaius, commandant van de Orde van Sydon, keek tevreden toe." },
 
-  { ch: "IV", title: "De Basilisken" },
-  { p: "13", cap: "Plan A: een boot van ijs." },
-  { p: "14", cap: "Thalia beet. Serena mikte. De laatste basilisk viel om van verdriet, na één zin van Fenthis: “Je moeder was een kip!” Emotional damage." },
+  { ch: "IV", title: "De Grote Watervallen" },
+  { p: "13", cap: "De helden zochten een weg naar het hol van de basilisken. Een boot van ijs bleek geen goed idee, maar ze raakten er wel." },
+  { p: "14", cap: "Thalia beet. Serena mikte. De laatste basilisk viel om van verdriet, na flink wat slagen van Ben, en één zin van Fenthis: “Je moeder was een kip!”" },
 
-  { ch: "V", title: "Het Offer" },
+  { ch: "V", title: "De Steen van Estor" },
   { p: "15", cap: "Bens plan: wij in plaats van Anora. De basilisken waren toch al dood. (Fenthis had in Estoria intussen een koopje gedaan: een gloeiende halsketting, met een gratis vloek erbij.)" },
-  { p: "17", cap: "Gaius bleek een draak te hebben. Dat was nieuw." },
-  { bridge: "Er volgde een feestmaal. Pythor gaf Ben zijn hamer, en Thericles vroeg de helden zijn dochter terug te brengen. Daarna: de Mithrilmijnen, op zoek naar de smidse. Thalos en Amora sloegen Ben knock-out, om hem beter te kunnen genezen." },
+  { p: "17", cap: "De basilisken kwamen niet, dus Gaius moest de helden wel vrijlaten. Dik tegen de zin van Lutheria’s harpijen.<br>Gaius bleek trouwens een draak te hebben. Dat was nieuw." },
+  { bridge: "Er volgde een feestmaal. Pythor gaf Ben zijn hamer, en Thericles vroeg de helden zijn dochter terug te brengen. Daarna: de Mithrilmijnen, op zoek naar de smidse." },
 
   { ch: "VI", title: "De Mithrilmijnen" },
-  { p: "21", cap: "De lift naar beneden had een verrassing: olie. En daarna vuur. Thalia en Ben gingen neer, Thalos haalde hen terug. Gratis was dat niet.",
+  { p: "21", cap: "De lift naar beneden had twee verrassingen: olie, en daarna vuur. Thalia en Ben gingen neer, maar Thalos bracht hen terug bij bewustzijn. Gratis was dat niet.",
     balloons: [{ who: "Thalos", text: "Eén goudstuk. Elk.", x: 66, y: 4, w: 20, tx: 87, ty: 34 }] },
-  { p: "23", cap: "Ben kwam terug.",
+  { p: "23", cap: "In het gevecht tegen de cerberus werd Ben aan stukken gebeten. Pythor moest tussenbeide komen.",
     balloons: [{ who: "Pythor", text: "Doe wat ik niet kon, en red je moeder!", x: 40, y: 4, w: 28, tx: 66, ty: 33 }] },
-  { p: "24", cap: "De Forgekeeper, een salamander, zat al eeuwen vast in de smidse, gebonden door een contract. Fenthis vond het, en gooide het kapot. Uit dank bleef ze nog een jaar om voor de helden te smeden, en de smidse brandde weer. Taak 1 van 3: volbracht." },
+  { p: "24", cap: "De Forgekeeper, een vuursalamander, zat al eeuwen vast in de smidse, gebonden door een contract van de dwergen. Fenthis vond het, en gooide het kapot. In ruil bleef ze nog een jaar om voor de helden te smeden, en de smidse brandde weer. Taak 1 van 3: volbracht." },
 
-  { ch: "VII", title: "Onderweg" },
-  { bridge: "Onderweg breakdancete Ben een centaur onderuit. Kyrah vond hen nog altijd niet heldhaftig genoeg." },
+  { ch: "VII", title: "Op weg naar Telamok" },
+  { bridge: "De helden trokken verder. Onderweg breakdancete Ben een centaur onderuit. Kyrah vond hen nog altijd niet heldhaftig genoeg." },
   { p: "26", cap: "Tip: let op wat je zegt over de Heer der Stormen." },
 
   { ch: "VIII", title: "Telamok" },
-  { bridge: "In Telamok, de vallei van de doden, betaalde Amora de poortwachter Daemon een munt. Hij vertelde haar wat ze was: een amazone. Fenthis proefde van een graf. Het was een black pudding. Hij mist nu een stukje tong." },
+  { bridge: "In Telamok, de vallei van de doden, gaf Amora de poortwachter Daemon haar speciale munt. Hij vertelde haar wat ze was: een amazone. Fenthis proefde van een graf. Het was een black pudding. Hij mist nu een stukje tong." },
   { p: "29", cap: "Op het graf van Okkos Arkelander stond een naam die Ben kende. Hexia. De draak die Bens moeder meenam." },
 
   { ch: "IX", title: "Het Graf van Xander" },
-  { bridge: "In het graf van Xander: een standbeeld dat (volgens Fenthis) bewoog, een labyrint vol minotaurusskeletten, een nepgraf met een mimic en (alweer) een tapijt, en muren die op elkaar afkwamen." },
-  { p: "34", cap: "Graxis sloeg eerst. Hard. Fenthis en Ben gingen neer, en daarna om beurten iedereen. Fenthis speelde dood en fluisterde aanmoedigingen. Toen stond Xander op uit zijn graf en nam zijn bijl terug. Ben stond nog één keer recht, en alles raakte. Taak 2 van 3: de wapens van Xander. Bijl, schild en harnas. Een beetje gedeukt." },
+  { bridge: "In het graf van Xander zag Fenthis een standbeeld dat bewoog (als enige). Onze helden vochten zich een weg door het labyrint, en kwamen uit bij een nepgraf met (alweer) een levend tapijt. Het laatste obstakel was een kamer met muren die op elkaar afkwamen, maar ze bereikten de grafkamer." },
+  { p: "34", cap: "Graxis stormde de grafkamer binnen, en sloeg eerst. Hard. Fenthis en Ben gingen als eersten neer, en de rest volgde een voor een. Fenthis speelde dood en fluisterde aanmoedigingen. Toen stond Xander op uit zijn graf en nam zijn bijl terug. Beetje bij beetje kregen de helden Graxis klein. Ben stond nog één keer recht, en gaf de genadevuistslag. Taak 2 van 3: volbracht." },
 
   { ch: "X", title: "De Mossy Temple" },
-  { bridge: "Fenthis liet zijn vervloekte ketting achter in het graf. Hopelijk het juiste. Op weg naar de Mossy Temple wilde de drakenridder Targon hen naar Mytros brengen. Ze wimpelden hem af met pure verwarring. Bij de tempel redden ze Corina van de goatlings. Haar vrienden zaten nog binnen, bij de dryade Demetria." },
+  { bridge: "Fenthis liet zijn vervloekte ketting achter in het juiste graf. Op weg naar de Mossy Temple wilde de drakenridder Targon hen naar Mytros brengen. Ze wimpelden hem af door pure verwarring te zaaien. Bij de tempel redden ze Corina van de goatlings. Haar vrienden zaten nog binnen, bij de dryade Demetria." },
   { p: "38", cap: "Thalia plukte paddenstoelen. Ben at ze op. Ben bleef de rest van de dag zo high als een kikker.",
     balloons: [{ who: "Ben", text: "Ik zie… geluiden.", x: 46, y: 4, w: 20, tx: 66, ty: 33 }] },
-  { bridge: "In de keuken kookten goatlings soep. Vraag niet waarvan. Vermomd brachten de helden die naar de eetzaal, maar Demetria zag het meteen." },
-  { p: "40", cap: "Demetria serveerde soep. Fenthis sloeg één meisje nog net op tijd knock-out. Een ander overleefde de soep niet. De rest werd iets anders." },
+  { bridge: "In de keuken kookten goatlings mensensoep. Vermomd brachten de helden die naar de eetzaal, maar Demetria doorzag hen meteen." },
+  { p: "40", cap: "De meisjes onder Demetria’s invloed aten de soep. Fenthis sloeg één meisje nog net op tijd knock-out. Een ander overleefde de soep niet. De rest werd iets anders." },
   { grid: [
-    { p: "41a", cap: "Fenthis sloeg op de vlucht, recht op Serena af. Haar illusie haalde ook Thalia uit de zaal." },
+    { p: "41a", cap: "Fenthis sloeg op de vlucht, recht op Serena af. Haar illusie hielp ook Thalia ontsnappen." },
     { p: "41b", cap: "Samen sloegen ze terug. Thalia brandde een maenad weg, Serena schoot de andere neer." },
-    { p: "41c", cap: "De gygan was een ander paar mouwen. Kyrah zong hen moed in. Fenthis bleef op 1 HP overeind, tot lichte goedkeuring van Thalos." },
+    { p: "41c", cap: "De gygan was een ander paar mouwen. Kyrah zong hen moed in. Fenthis bleef op het nippertje overeind, tot (lichte) goedkeuring van Thalos." },
     { p: "41d", cap: "Toen haalde Amora de gygan neer met een witch bolt. En Ben? Ben haalde water voor Kyrah." },
   ] },
-  { p: "42", cap: "Estor hakte ooit de boom van haar zus om, voor zijn galei. Demetria gaf de helden raad, in ruil voor één ding: haar dood. Fenthis’ zwaard steekt er nog altijd in." },
-  { p: "43", cap: "Taak 3 van 3: de hoorn. Ben zette per ongeluk zijn krachten in gang en viel als een blok in slaap. Fenthis was de volgende: Thalos hield hem in een houdgreep, al stribbelde Fenthis niet echt tegen. Daarna Thalos zelf, en de rest dronk vrijwillig mee. Ze droomden allemaal hetzelfde: een galei, voortgeroeid door dode zielen. Per ongeluk, maar het telt." },
+  { p: "42", cap: "Estor hakte ooit de boom van haar zus om, voor zijn galei. Demetria gaf de helden raad, in ruil voor één ding: haar dood. Fenthis’ zwaard blijft een stille getuige." },
+  { p: "43", cap: "Ben zette per ongeluk de krachten van de hoorn in werking, dronk ervan en viel als een blok in slaap. Thalos dwong Fenthis te drinken, de rest dronk vrijwillig mee. Ze droomden allemaal hetzelfde: een galei, voortgeroeid door dode zielen. Taak 3 van 3: volbracht (per ongeluk)." },
 
-  { ch: "XI", title: "Waar we stopten" },
-  { p: "44", cap: "Op weg terug naar Estoria, met Corina en haar vrienden. Na een dag verdwalen in het woud vonden ze eindelijk een plek om te slapen…" },
-  { p: "46", cap: "Gaius kwam niet eens naar beneden. Hij liet het vuile werk over aan drie centauren. Een druïde zette het kamp in vuur, Amora ging neer. Tot zombie-Ben de druïde een dreun gaf en het vuur doofde. Eén centaur sneuvelde, de andere twee sloegen op de vlucht. Gaius is nog daarbuiten." },
+  { ch: "XI", title: "Het woud" },
+  { p: "44", cap: "De helden konden de overgebleven jongeren in de Mossy Temple overtuigen om samen met hen terug te keren naar Estoria. Na een dag verdwalen in het woud vonden ze eindelijk een plek om te slapen…" },
+  { p: "46", cap: "Gaius kwam niet eens naar beneden. Hij liet het vuile werk over aan drie centauren. Even zag het gevecht er slecht uit, maar onze helden herpakten zich. Zombie-Ben gaf de druïde een dreun en joeg hem op de vlucht. Eén centaur sneuvelde, de andere was al eerder weggelopen.",
+    /* Gaius is not in this panel: quote line only, no balloon position (only works with SHOW_BALLOONS = false) */
+    balloons: [{ who: "Gaius", text: "Blijf weg uit Mytros." }] },
 ];
 
 const story = document.getElementById("story");
@@ -299,7 +306,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 for (const item of STORY) {
   if (item.ch) {
     const h = el("h2", "chapter");
-    h.append(el("span", "num", "Hoofdstuk " + item.ch), document.createTextNode(item.title));
+    h.append(document.createTextNode(item.title));
     story.append(h);
   } else if (item.bridge) {
     story.append(el("p", "bridge", item.bridge));
@@ -316,7 +323,17 @@ function makePanel(item) {
   {
     const sec = el("section", "panel");
     sec.id = "panel-" + item.p;
-    if (item.cap) sec.append(el("div", "caption", item.cap));
+    const speech = (item.balloons || []).filter(b => !b.sfx);
+    if (item.cap || (!SHOW_BALLOONS && speech.length)) {
+      const cap = el("div", "caption", item.cap || "");
+      if (!SHOW_BALLOONS) for (const b of speech) {
+        const q = el("span", "quote");
+        if (b.who) q.append(el("span", "who", b.who + ": "));
+        q.append(document.createTextNode("“" + b.text + "”"));
+        cap.append(q);
+      }
+      sec.append(cap);
+    }
     const fig = el("figure", "art");
     const img = new Image();
     img.src = "final/panel-" + item.p + ".jpg";
@@ -335,6 +352,7 @@ function makePanel(item) {
           fig.append(s);
           continue;
         }
+        if (!SHOW_BALLOONS) continue;
         const d = el("div", "balloon");
         if (b.who) d.append(el("span", "who", b.who));
         d.append(document.createTextNode(b.text));
